@@ -1,0 +1,165 @@
+.projects__header {
+  margin-bottom: 48px;
+  max-width: 640px;
+}
+
+.projects__grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.project-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  padding: 28px;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  border: 1px solid var(--border-soft);
+  overflow: hidden;
+  transition: transform 0.45s var(--ease), border-color 0.45s var(--ease), box-shadow 0.45s var(--ease);
+}
+
+.project-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, var(--cyan), transparent 40%, var(--violet));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.45s var(--ease);
+  pointer-events: none;
+}
+
+.project-card__sweep {
+  position: absolute;
+  top: -50%;
+  left: -60%;
+  width: 60%;
+  height: 200%;
+  background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.06), transparent);
+  transform: rotate(20deg);
+  transition: transform 0.9s var(--ease);
+  pointer-events: none;
+}
+
+.project-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 26px 60px -24px rgba(34, 211, 238, 0.28);
+}
+
+.project-card:hover::before {
+  opacity: 1;
+}
+
+.project-card:hover .project-card__sweep {
+  transform: translateX(220%) rotate(20deg);
+}
+
+.project-card__top {
+  margin-bottom: 16px;
+}
+
+.project-card__category {
+  display: inline-flex;
+  padding: 5px 12px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  border: 1px solid var(--border-soft);
+  color: var(--text-mid);
+}
+
+.cat-ai { color: #7fe6f7; border-color: rgba(34, 211, 238, 0.35); background: rgba(34, 211, 238, 0.08); }
+.cat-security { color: #ff9f8f; border-color: rgba(255, 130, 100, 0.3); background: rgba(255, 130, 100, 0.07); }
+.cat-cpp { color: #a996ff; border-color: rgba(124, 92, 255, 0.35); background: rgba(124, 92, 255, 0.08); }
+.cat-data { color: #7fe6f7; border-color: rgba(59, 130, 246, 0.35); background: rgba(59, 130, 246, 0.08); }
+.cat-dsa { color: #ffd97f; border-color: rgba(255, 200, 90, 0.3); background: rgba(255, 200, 90, 0.07); }
+.cat-web { color: #8bffb0; border-color: rgba(90, 220, 140, 0.3); background: rgba(90, 220, 140, 0.07); }
+
+.project-card__title {
+  font-size: 19px;
+  font-weight: 600;
+  color: var(--text-hi);
+  margin-bottom: 10px;
+}
+
+.project-card__desc {
+  font-size: 14px;
+  margin-bottom: 20px;
+  flex-grow: 1;
+}
+
+.project-card__tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-bottom: 22px;
+}
+
+.project-card__tech-pill {
+  padding: 5px 11px;
+  border-radius: 999px;
+  font-family: var(--font-mono);
+  font-size: 11.5px;
+  color: var(--text-mid);
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--border-soft);
+  transition: border-color 0.3s var(--ease), color 0.3s var(--ease), transform 0.3s var(--ease);
+}
+
+.project-card:hover .project-card__tech-pill {
+  border-color: rgba(34, 211, 238, 0.3);
+  color: var(--text-hi);
+  transform: translateY(-1px);
+}
+
+.project-card__actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.project-card__github {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  transition: border-color 0.35s var(--ease), color 0.35s var(--ease), background 0.35s var(--ease);
+}
+
+.project-card:hover .project-card__github:not(.project-card__github--disabled) {
+  border-color: var(--cyan);
+  color: var(--cyan-soft);
+}
+
+.project-card__github--disabled {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 9px 18px;
+  border-radius: 999px;
+  font-size: 13px;
+  color: var(--text-low);
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px dashed var(--border-soft);
+  cursor: default;
+}
+
+@media (max-width: 980px) {
+  .projects__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .projects__grid {
+    grid-template-columns: 1fr;
+  }
+}

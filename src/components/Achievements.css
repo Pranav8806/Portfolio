@@ -1,0 +1,63 @@
+.achievements__header {
+  margin-bottom: 44px;
+  max-width: 640px;
+}
+
+.achievements__note {
+  font-size: 13px;
+  color: var(--text-low);
+  margin-top: 6px;
+}
+
+.achievements__grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.achievement-card {
+  padding: 30px 24px;
+  border-radius: var(--radius-md);
+  text-align: center;
+  transition: transform 0.4s var(--ease), border-color 0.4s var(--ease);
+}
+
+.achievement-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(124, 92, 255, 0.35);
+}
+
+.achievement-card__icon {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  margin: 0 auto 18px;
+  border-radius: 12px;
+  background: var(--grad-primary-soft);
+  color: var(--cyan-soft);
+}
+
+.achievement-card__value {
+  font-family: var(--font-display);
+  font-size: clamp(28px, 4vw, 36px);
+  font-weight: 700;
+  margin-bottom: 10px;
+}
+
+.achievement-card__label {
+  font-size: 13.5px;
+  color: var(--text-mid);
+}
+
+@media (max-width: 900px) {
+  .achievements__grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .achievements__grid {
+    grid-template-columns: 1fr;
+  }
+}
