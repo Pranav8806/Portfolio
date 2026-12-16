@@ -276,3 +276,35 @@ button:focus-visible,
     --section-pad: 64px;
   }
 }
+
+/* ===== Black & white theme ===== */
+:root {
+  --bg-0: #fff;   /* background */
+  --text-hi: #000; /* text */
+
+  --bg-1: var(--bg-0);
+  --bg-2: var(--bg-0);
+  --text-mid: var(--text-hi);
+  --text-low: var(--text-hi);
+  --surface: transparent;
+  --surface-strong: transparent;
+  --border-soft: var(--text-hi);
+  --border-strong: var(--text-hi);
+  --cyan: var(--text-hi);
+  --cyan-soft: var(--text-hi);
+  --violet: var(--text-hi);
+  --violet-soft: var(--text-hi);
+  --blue: var(--text-hi);
+  --grad-primary: linear-gradient(var(--text-hi), var(--text-hi));
+  --grad-primary-soft: linear-gradient(transparent, transparent);
+}
+.bg-root { display: none; }
+.navbar, .navbar--scrolled, .navbar__mobile { background: var(--bg-0); }
+.btn-primary, .back-to-top { color: var(--bg-0); }
+[class*="cat-"] { color: var(--text-hi); border-color: var(--text-hi); background: transparent; }
+*, *::before, *::after { box-shadow: none !important; text-shadow: none !important; }
+::selection { background: var(--text-hi); color: var(--bg-0); }
+.hero__glow, .contact__panel::before { display: none; }
+.hero__status-dot { background: var(--text-hi); }
+.about__portrait-badge { background: var(--bg-0); }
+.about__portrait-frame::before { display: none; }
