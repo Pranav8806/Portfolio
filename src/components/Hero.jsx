@@ -13,7 +13,7 @@ export default function Hero() {
     <section id="home" className="hero" onPointerMove={tilt} onPointerDown={tilt}>
       <div className="container hero__inner">
         <div className="hero__text">
-          <p className="hero__badge">B.Tech CSE (AI &amp; ML) • JUIT, Waknaghat</p>
+          <p className="hero__badge">Open to • Internship Opportunities</p>
           <h1 className="hero__title">
             Hi, I&apos;m <span>Pranav Sharma</span>
           </h1>
