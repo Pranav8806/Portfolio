@@ -6,13 +6,13 @@ import "./Achievements.css";
 const STATS = [
   {
     icon: Trophy,
-    value: 400,
+    value: 500,
     suffix: "+",
     label: "LeetCode Problems Solved",
   },
   {
     icon: Target,
-    value: 500,
+    value: 700,
     suffix: "+",
     label: "Problems Solved Across Platforms",
   },
@@ -25,7 +25,7 @@ const STATS = [
   {
     icon: BrainCircuit,
     value: null,
-    display: "AI/ML",
+    display: "AI/ML/DL/RAG",
     label: "Machine Learning & Data Projects",
   },
 ];
