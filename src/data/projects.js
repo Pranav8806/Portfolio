@@ -44,14 +44,14 @@ export const projects = [
     accent: "data",
   },
   {
-    id: "tic-tac-toe",
-    title: "Tic Tac Toe",
-    category: "Frontend Development",
+    id: "lost-and-found",
+    title: "Lost and Found System",
+    category: "DSA",
     description:
-      "A browser-based Tic Tac Toe game built to practice interactive UI logic and front-end fundamentals.",
-    tech: ["HTML", "CSS", "JavaScript"],
-    github: "https://github.com/Pranav8806/Tic-Tac-Toe-Game/",
+      "A C++ lost and found management system with a terminal UI that matches lost and found reports by name, category, color, location and date, and handles ownership claims.",
+    tech: ["C++", "Data Structures", "Hash Maps", "Priority Queue", "FTXUI"],
+    github: "https://github.com/Pranav8806/lostandfound",
     demo: null,
-    accent: "web",
+    accent: "dsa",
   },
 ];
