@@ -6,7 +6,7 @@ export const projects = [
     description:
       "An ML-based application designed to classify news content as potentially fake or genuine using natural language processing and machine learning techniques.",
     tech: ["Python", "Machine Learning", "NLP", "Scikit-learn", "Flask"],
-    github: "https://github.com/Pranav8806/Fake-News-Detector.git",
+    github: null,
     demo: null,
     accent: "ai",
   },
@@ -17,7 +17,7 @@ export const projects = [
     description:
       "A cybersecurity-focused project designed to analyze email characteristics and identify potentially phishing or malicious messages.",
     tech: ["Python", "Machine Learning", "NLP", "Cybersecurity", "Data Preprocessing"],
-    github: "https://github.com/Pranav8806/Phishing-in-Email-Detection.git",
+    github: null,
     demo: null,
     accent: "security",
   },
@@ -44,14 +44,14 @@ export const projects = [
     accent: "data",
   },
   {
-    id: "lost-and-found",
-    title: "Lost and Found System",
-    category: "DSA",
+    id: "tic-tac-toe",
+    title: "Tic Tac Toe",
+    category: "Frontend Development",
     description:
-      "A C++ lost and found management system with a terminal UI that matches lost and found reports by name, category, color, location and date, and handles ownership claims.",
-    tech: ["C++", "Data Structures", "Hash Maps", "Priority Queue", "FTXUI"],
-    github: "https://github.com/Pranav8806/lostandfound",
+      "A browser-based Tic Tac Toe game built to practice interactive UI logic and front-end fundamentals.",
+    tech: ["HTML", "CSS", "JavaScript"],
+    github: "https://github.com/Pranav8806/Tic-Tac-Toe-Game/",
     demo: null,
-    accent: "dsa",
+    accent: "web",
   },
 ];

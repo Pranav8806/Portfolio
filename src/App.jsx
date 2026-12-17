@@ -5,6 +5,7 @@ import About from "./components/About.jsx";
 import Skills from "./components/Skills.jsx";
 import Projects from "./components/Projects.jsx";
 import Achievements from "./components/Achievements.jsx";
+import LeetCodeStats from "./components/LeetCodeStats.jsx";
 import ProblemSolving from "./components/ProblemSolving.jsx";
 import CurrentlyExploring from "./components/CurrentlyExploring.jsx";
 import Education from "./components/Education.jsx";
@@ -26,6 +27,7 @@ export default function App() {
         <Skills />
         <Projects />
         <Achievements />
+        <LeetCodeStats />
         <ProblemSolving />
         <CurrentlyExploring />
         <Education />

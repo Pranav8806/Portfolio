@@ -19,10 +19,12 @@ export default function Projects() {
         <div className="projects__header">
           <span className="eyebrow">Selected Work</span>
           <h2 className="section-heading">
-            Projects
+            Projects that <span className="gradient-text">solve real problems</span>
           </h2>
           <p className="section-sub">
-          A collection of AI/ML projects, cybersecurity solutions, DSA implementations in C++, and data analysis projects, each focused on developing practical technical skills.
+            A mix of AI/ML experiments, a cybersecurity classifier, DSA work in
+            C++, and applied data analysis — each built to sharpen a different
+            part of the stack.
           </p>
         </div>
 

@@ -6,13 +6,13 @@ import "./Achievements.css";
 const STATS = [
   {
     icon: Trophy,
-    value: 500,
+    value: 400,
     suffix: "+",
     label: "LeetCode Problems Solved",
   },
   {
     icon: Target,
-    value: 700,
+    value: 500,
     suffix: "+",
     label: "Problems Solved Across Platforms",
   },

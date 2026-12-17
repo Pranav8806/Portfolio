@@ -31,7 +31,7 @@ export default function Skills() {
           <p className="section-sub">
             A practical toolkit spanning core programming, frontend web
             development, data work, and AI/ML — grounded in what I actively
-            use 
+            use and ship.
           </p>
         </div>
 
