@@ -46,7 +46,7 @@ export default function Education() {
                     <MapPin size={13} />
                     Waknaghat, Himachal Pradesh
                   </p>
-                  <span className="education__cgpa">CGPA: 8.83</span>
+                  <span className="education__cgpa">CGPA: 9.06</span>
                 </div>
                 <p className="education__desc">
                   Studying core Computer Science alongside Artificial
