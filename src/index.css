@@ -19,7 +19,7 @@
 
   --text-hi: #eaf0fb;
   --text-mid: #aab4c8;
-  --text-low: #6d7690;
+  --text-low: #6d769  0;
 
   --grad-primary: linear-gradient(120deg, var(--cyan) 0%, var(--blue) 45%, var(--violet) 100%);
   --grad-primary-soft: linear-gradient(120deg, rgba(34, 211, 238, 0.16), rgba(124, 92, 255, 0.16));
