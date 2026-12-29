@@ -33,6 +33,78 @@
     />
   </head>
   <body>
+    <!-- Portfolio loader: paste this whole block right after <body> -->
+    <style>
+      #loader {
+        position: fixed; inset: 0; z-index: 99999;
+        display: grid; place-content: center; justify-items: center;
+        background: radial-gradient(circle at 50% 45%, #241b11 0, #07080a 55%);
+        transition: opacity .6s ease, visibility .6s;
+      }
+      #loader.done { opacity: 0; visibility: hidden; }
+      #loader svg { width: min(320px, 78vw); overflow: visible; }
+      #loader ellipse { fill: none; stroke: #ffb454; stroke-opacity: .3; stroke-width: 1.2; }
+      #loader .dot { fill: #ffb454; }
+      #loader .code {
+        fill: none; stroke: #ffb454; stroke-width: 11;
+        stroke-dasharray: 1; stroke-dashoffset: 1;
+        filter: drop-shadow(0 0 10px #ffb45499);
+        animation: draw .7s ease forwards;
+      }
+      #loader .code:nth-of-type(2) { animation-delay: .25s; }
+      #loader .code:nth-of-type(3) { animation-delay: .5s; }
+      #loader p {
+        margin: .2em 0 0; color: #ffb454;
+        font: italic 400 2.6rem/1.2 "Instrument Serif", Georgia, serif;
+        opacity: 0; animation: show .6s .9s ease forwards;
+      }
+      @keyframes draw { to { stroke-dashoffset: 0; } }
+      @keyframes show { to { opacity: 1; } }
+      @media (prefers-reduced-motion: reduce) {
+        #loader .code, #loader p { animation: none; stroke-dashoffset: 0; opacity: 1; }
+        #loader .dot { display: none; }
+      }
+    </style>
+
+    <div id="loader" role="status" aria-label="Loading portfolio">
+      <svg viewBox="0 0 320 200" aria-hidden="true">
+        <g transform="rotate(14 160 100)">
+          <ellipse cx="160" cy="100" rx="150" ry="58"/>
+          <circle class="dot" r="4">
+            <animateMotion dur="2.4s" repeatCount="indefinite" path="M310,100a150,58 0 1,1 -300,0a150,58 0 1,1 300,0"/>
+          </circle>
+        </g>
+        <g transform="rotate(-14 160 100)">
+          <ellipse cx="160" cy="100" rx="150" ry="58"/>
+          <circle class="dot" r="3">
+            <animateMotion dur="3.2s" repeatCount="indefinite" path="M10,100a150,58 0 1,1 300,0a150,58 0 1,1 -300,0"/>
+          </circle>
+        </g>
+        <path class="code" pathLength="1" d="M125 70 L85 100 L125 130"/>
+        <path class="code" pathLength="1" d="M178 55 L142 145"/>
+        <path class="code" pathLength="1" d="M195 70 L235 100 L195 130"/>
+      </svg>
+      <p>Pranav Sharma</p>
+    </div>
+
+    <script>
+    (() => {
+      const loader = document.getElementById('loader');
+      const start = performance.now();
+      let closed = false;
+      function close() {
+        if (closed) return;
+        closed = true;
+        loader.classList.add('done');
+        setTimeout(() => loader.remove(), 700);
+      }
+      // Show for at least 1.8s, and never longer than 6s
+      addEventListener('load', () =>
+        setTimeout(close, Math.max(0, 1800 - (performance.now() - start))));
+      setTimeout(close, 6000);
+    })();
+    </script>
+
     <div id="root"></div>
     <script type="module" src="/src/main.jsx"></script>
   </body>
