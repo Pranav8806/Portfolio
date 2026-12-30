@@ -3,7 +3,45 @@ import snapshot from "../data/leetcodeSnapshot.json";
 import "./LeetCodeStats.css";
 
 const PROFILE = "https://leetcode.com/u/Pranav8806/";
+const USERNAME = "Pranav8806";
 const DAY = 86400;
+
+const toList = (all, easy, medium, hard) =>
+  [["All", all], ["Easy", easy], ["Medium", medium], ["Hard", hard]].map(([difficulty, count]) => ({ difficulty, count }));
+
+// Longest run of consecutive active days in the last year
+function longestStreak(calendar) {
+  const today = Math.floor(Date.now() / 1000 / DAY);
+  let best = 0, run = 0;
+  for (let d = today - 364; d <= today; d++) {
+    run = calendar[d * DAY] ? run + 1 : 0;
+    best = Math.max(best, run);
+  }
+  return best;
+}
+
+// 1) my own endpoint (Cloudflare worker or Vercel function), 2) a public LeetCode API, 3) saved numbers
+async function loadStats() {
+  try {
+    const r = await fetch("/api/leetcode");
+    const d = await r.json();
+    if (d?.matchedUser) return d;
+  } catch {}
+
+  const r = await fetch(`https://leetcode-api-faisalshohag.vercel.app/${USERNAME}`);
+  const d = await r.json();
+  if (typeof d?.totalSolved !== "number") throw new Error("bad data");
+  const calendar = d.submissionCalendar || {};
+  const lastYear = Object.keys(calendar).filter((t) => Number(t) > Date.now() / 1000 - 365 * DAY).length;
+  return {
+    allQuestionsCount: toList(d.totalQuestions, d.totalEasy, d.totalMedium, d.totalHard),
+    matchedUser: {
+      submitStatsGlobal: { acSubmissionNum: toList(d.totalSolved, d.easySolved, d.mediumSolved, d.hardSolved) },
+      userCalendar: { streak: longestStreak(calendar), totalActiveDays: lastYear, submissionCalendar: JSON.stringify(calendar) },
+    },
+    userContestRanking: snapshot.userContestRanking, // this public API has no contest data
+  };
+}
 
 function Heatmap({ calendar }) {
   const counts = JSON.parse(calendar || "{}");
@@ -27,10 +65,7 @@ export default function LeetCodeStats() {
   const [data, setData] = useState(snapshot);
 
   useEffect(() => {
-    fetch("/api/leetcode")
-      .then((r) => (r.ok ? r.json() : Promise.reject()))
-      .then(setData)
-      .catch(() => {}); // keep the saved numbers
+    loadStats().then(setData).catch(() => {}); // keep the saved numbers
   }, []);
 
   const find = (list, difficulty) => list.find((x) => x.difficulty === difficulty)?.count ?? 0;
